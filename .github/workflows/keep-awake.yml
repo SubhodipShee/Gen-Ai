@@ -18,4 +18,4 @@ jobs:
 
     steps:
       - name: Ping the backend
-        run: curl --silent --show-error --fail --max-time 90 --retry 2 "$BACKEND_URL/api/health"
+        run: curl --silent --show-error --fail --max-time 90 --retry 4 --retry-delay 20 "$BACKEND_URL/api/health"
