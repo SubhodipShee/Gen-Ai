@@ -18,21 +18,21 @@ app.use(cors({
     credentials: true
 }))
 
+/**
+ * @route GET /api/health
+ * @desc Health check used by the keep-awake ping (GitHub Actions), no database and no login
+ * @access Public (before the rate limiter, so the pings are never blocked)
+ */
+app.get("/api/health", (req, res) => {
+    res.status(200).json({ status: "ok" })
+})
+
 // after cors, so the "too many requests" message also reaches the browser
 app.use("/api", apiLimiter)
 
 // require all the routes here
 const authRouter = require("./routes/auth.routes")
 const interviewRouter = require("./routes/interview.routes")
-
-/**
- * @route GET /api/health
- * @desc Health check used by the keep-awake ping (GitHub Actions), no database and no login
- * @access Public
- */
-app.get("/api/health", (req, res) => {
-    res.status(200).json({ status: "ok" })
-})
 
 //using all the routes here
 app.use("/api/auth", authRouter)
